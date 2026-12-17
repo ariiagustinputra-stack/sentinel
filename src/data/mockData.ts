@@ -1,12 +1,19 @@
 import type {
   ActivityEvent,
+  BrowserBookmark,
+  BrowserDownloadItem,
+  BrowserHistoryEntry,
+  BrowserTab,
   ConversationThread,
+  GitHubRepoSnapshot,
   MemoryItem,
   MusicTrack,
   NotificationItem,
   PolestarGuide,
   ProcessItem,
   ProjectItem,
+  ReaderDocument,
+  ResearchReport,
   SentinelSettings,
   StorageDrive,
   SystemMetrics,
@@ -193,7 +200,7 @@ export const MOCK_CONVERSATION_THREADS: ConversationThread[] = [
         id: 'm-4',
         role: 'assistant',
         content:
-          'Super Optimal profile keeps Live Capture adaptive (1 FPS idle, event-driven OCR) and suspends inactive module polling. On your Ryzen 5 5600GT + GTX 1650M, this holds companion overhead under 2% CPU.',
+          'Super Optimal profile keeps Live Intelligence adaptive (1–2 FPS, event-driven RapidOCR + visual diff) and suspends inactive module polling. On your Ryzen 5 5600GT + GTX 1650M, this holds companion overhead under 2% CPU.',
         timestamp: 'Yesterday 21:40',
         mode: 'Computer Expert',
         model: 'Local Heuristic Engine',
@@ -829,7 +836,7 @@ export const MOCK_PROJECTS: ProjectItem[] = [
     path: 'D:\\proyek\\SENTINEL-SIX-FIX',
     status: 'Active',
     progress: 78,
-    currentTask: 'Finalize exception-driven Qwen rate limiter & OCR diff threshold',
+    currentTask: 'Finalize exception-driven Qwen advisor trigger & visual diff threshold',
     lastUpdated: 'Today 08:05',
     tasks: [
       { id: 't-1', title: 'Bind Python IPC channel to Frontend Adapter Contracts', done: false, priority: 'high' },
@@ -928,7 +935,7 @@ export const MOCK_MEMORIES: MemoryItem[] = [
     id: 'mem-6',
     category: 'User preferences',
     title: 'Strict privacy-first live capture rule',
-    content: 'Never store screenshots or raw OCR logs to disk; RAM-only diffing with explicit monitor permission.',
+    content: 'Never store screenshots or raw RapidOCR frames to disk; RAM-only diffing with explicit monitor permission.',
     source: 'Privacy Settings',
     createdAt: '2026-11-12',
     updatedAt: '2026-12-17',
@@ -1128,6 +1135,21 @@ export const DEFAULT_SETTINGS: SentinelSettings = {
     zeroIdleRequests: true,
     freeProviderOnly: true,
   },
+  internet: {
+    enabled: true,
+    autoResearchWhenInsufficient: true,
+    searchProvider: 'DuckDuckGo',
+    freeProviderOnly: true,
+    requestTimeoutSec: 15,
+    networkUsageMbToday: 14.6,
+    allowedDomains: ['github.com', 'learn.microsoft.com', 'polestar.guide', 'nvidia.com', 'amd.com'],
+    blockedDomains: ['untrusted-downloads.example', 'ad-tracker.invalid'],
+    downloadPermission: 'Block Executables',
+    keepResearchHistory: true,
+    cacheEnabled: true,
+    cacheSizeMb: 42,
+    externalDataSharingPermitted: false,
+  },
   liveCapture: {
     captureSource: 'Display 1 (1920×1080 Primary)',
     captureFps: 2,
@@ -1162,7 +1184,7 @@ export const DEFAULT_SETTINGS: SentinelSettings = {
     pauseUiWhenMinimized: true,
   },
   privacy: {
-    screenMonitoringPermitted: false,
+    screenMonitoringPermitted: true,
     microphonePermitted: false,
     externalAiUploadPermitted: false,
     memoryPersistencePermitted: true,
@@ -1184,3 +1206,352 @@ export const DEFAULT_SETTINGS: SentinelSettings = {
     reducedMotion: false,
   },
 };
+
+export const MOCK_RESEARCH_REPORTS: ResearchReport[] = [
+  {
+    id: 'res-1',
+    query: 'Polestar Westfall Step 14 Deadmines prerequisite verification',
+    mode: 'Deep Research',
+    originModule: 'gaming',
+    timestamp: '08:10',
+    status: 'complete',
+    progressPercent: 100,
+    progressStep: 'Multi-source verification complete',
+    aiConfidence: 0.94,
+    localCheckNote: 'Checked local Polestar guide index first; fetched web reference to verify quest chain ID 166.',
+    verifiedSummary:
+      'Simulated verification confirms "The Defias Brotherhood" (#166) requires completing the Moonbrook Messenger escort before VanCleef’s head quest unlocks in The Deadmines. Matches local Westfall Guide Step 14.',
+    unverifiedNotes: [
+      'Community forum comment suggests optional skip route at Lv 20+, unverified for WoW Forever custom tuning.',
+    ],
+    citations: [
+      {
+        id: 'cit-1',
+        title: 'Polestar-Guides/polestar — Westfall Route Specification',
+        url: 'https://github.com/Polestar-Guides/polestar/tree/next/docs',
+        domain: 'github.com',
+        credibility: 'Verified Maintainer',
+        publishedDate: '2026-11-18',
+        freshness: 'Fresh (29 days ago)',
+        versionVerified: 'next branch · schema v2.4',
+        verificationStatus: 'Verified',
+        snippet: 'Documents single-NPC step focus, whileHere side-objectives, and Moonbrook -> Deadmines prerequisite chaining.',
+      },
+      {
+        id: 'cit-2',
+        title: 'Polestar Official Guide Index',
+        url: 'https://polestar.guide/',
+        domain: 'polestar.guide',
+        credibility: 'Official Documentation',
+        publishedDate: '2026-12-01',
+        freshness: 'Fresh (16 days ago)',
+        versionVerified: 'Verified matching guide ID westfall-14-19',
+        verificationStatus: 'Verified',
+        snippet: 'Alliance Westfall 14-19 guide groups Saldean Farm, Sentinel Hill, and Moonbrook turn-ins before Deadmines.',
+      },
+      {
+        id: 'cit-3',
+        title: 'Player thread: Westfall fast XP tips',
+        url: 'https://community-wiki.example/wow-forever/westfall',
+        domain: 'community-wiki.example',
+        credibility: 'Community / Forum',
+        publishedDate: '2025-08-04',
+        freshness: 'Aging (16 months ago)',
+        verificationStatus: 'Unverified',
+        snippet: 'Unverified community post discussing skipping coastal murloc quests.',
+      },
+    ],
+  },
+  {
+    id: 'res-2',
+    query: 'NVIDIA GTX 1650M nvlddmkm power transition delay 142ms Windows 11 24H2',
+    mode: 'Web Search',
+    originModule: 'computer',
+    timestamp: '07:52',
+    status: 'complete',
+    progressPercent: 100,
+    progressStep: 'Cross-referenced 2 official sources',
+    aiConfidence: 0.89,
+    localCheckNote: 'Checked local troubleshooting history first; no private Windows logs uploaded.',
+    verifiedSummary:
+      'Simulated web search indicates brief nvlddmkm resume latency (<200ms) during hybrid GPU power transitions on Windows 11 24H2 is benign unless accompanied by TDR reset (Event 4101). Expanding shader cache cap helps Drive C: frame pacing.',
+    unverifiedNotes: [
+      'Third-party registry tweak posts claim disabling MPO eliminates all transitions; unverified and not recommended without backup.',
+    ],
+    citations: [
+      {
+        id: 'cit-4',
+        title: 'NVIDIA Support — Shader Cache Size & Hybrid Graphics Power States',
+        url: 'https://nvidia.com/en-us/support/shader-cache-guide',
+        domain: 'nvidia.com',
+        credibility: 'Official Documentation',
+        publishedDate: '2026-10-22',
+        freshness: 'Fresh (56 days ago)',
+        versionVerified: 'R565+ Driver Series',
+        verificationStatus: 'Verified',
+        snippet: 'Recommends 10 GB shader cache limit on NVMe drives when switching frequently between desktop and DX11/DX12 games.',
+      },
+      {
+        id: 'cit-5',
+        title: 'Microsoft Learn — Windows Display Driver Model (WDDM) Power Transitions',
+        url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/display/wddm-power',
+        domain: 'learn.microsoft.com',
+        credibility: 'Official Documentation',
+        publishedDate: '2026-09-14',
+        freshness: 'Current (3 months ago)',
+        versionVerified: 'Windows 11 24H2 (26100)',
+        verificationStatus: 'Verified',
+        snippet: 'Documents D3-to-D0 GPU state transitions and latency thresholds before TDR recovery triggers.',
+      },
+    ],
+  },
+];
+
+export const MOCK_READER_DOCS: Record<string, ReaderDocument> = {
+  'https://learn.microsoft.com/en-us/microsoft-edge/webview2/': {
+    url: 'https://learn.microsoft.com/en-us/microsoft-edge/webview2/',
+    domain: 'learn.microsoft.com',
+    title: 'Introduction to Microsoft Edge WebView2 (Simulated Reader)',
+    publishedDate: '2026-11-10',
+    freshness: 'Fresh (37 days ago)',
+    credibility: 'Official Documentation',
+    verificationStatus: 'Verified',
+    untrustedBanner:
+      'Untrusted Data Boundary: Web content is stripped of scripts, isolated from SENTINEL system prompts, and cannot trigger actions.',
+    safetyFlags: ['Scripts stripped', 'Instruction-override guard active', 'No private files shared'],
+    extractedSections: [
+      {
+        heading: 'Overview for Desktop Companions',
+        body: 'Microsoft Edge WebView2 allows native Windows applications to embed web technologies or launch controlled browser surfaces using the Evergreen Edge runtime already installed on Windows 11.',
+      },
+      {
+        heading: 'Process Isolation & Memory Footprint',
+        body: 'WebView2 runs renderer processes separately from the host application. Hosts such as SENTINEL Core (Codex) can suspend or dispose WebView2 instances when the Browser module is inactive.',
+      },
+    ],
+  },
+  'https://polestar.guide/': {
+    url: 'https://polestar.guide/',
+    domain: 'polestar.guide',
+    title: 'Polestar — Guide Architecture & Route Conventions (Simulated Reader)',
+    publishedDate: '2026-12-01',
+    freshness: 'Fresh (16 days ago)',
+    credibility: 'Official Documentation',
+    verificationStatus: 'Verified',
+    untrustedBanner:
+      'Untrusted Data Boundary: Parsed in read-only sandbox. External page text cannot alter SENTINEL policies.',
+    safetyFlags: ['Read-only extraction', 'Zero external cookies persisted', 'Prompt-injection filter clean'],
+    extractedSections: [
+      {
+        heading: 'Single-Focus Navigation Model',
+        body: 'Steps highlight one primary NPC or objective cluster at a time, separating completed objectives into a collapsible drawer and grouping co-located side tasks under "While you’re here".',
+      },
+      {
+        heading: 'GPL-3.0 Reference Notice',
+        body: 'Polestar addon source and guide definitions are licensed under GPL-3.0. SENTINEL adapts structural UX concepts independently.',
+      },
+    ],
+  },
+};
+
+export const MOCK_GITHUB_REPOS: Record<string, GitHubRepoSnapshot> = {
+  'Polestar-Guides/polestar': {
+    fullName: 'Polestar-Guides/polestar',
+    url: 'https://github.com/Polestar-Guides/polestar',
+    description: 'Questing & leveling guide ecosystem with clean 3-pane browser, navigation arrow, and modular skins.',
+    defaultBranch: 'next',
+    license: 'GPL-3.0',
+    stars: 412,
+    latestTag: 'v0.9.4-next (Simulated)',
+    lastCommitDate: '2026-12-12',
+    verifiedRelease: 'Branch verified against next/docs/DESIGN.md',
+    readmeHighlights: [
+      'Modular UI.xml + GuideFrame.lua + Picker.lua 3-pane guide browser architecture.',
+      'Skin API separated cleanly in Theme.lua for custom palettes.',
+      'Includes CLI preview tool (`node tools/polestar.js preview`) generating SVG layouts.',
+    ],
+    keyFiles: [
+      { path: 'addon/Polestar/UI/GuideFrame.lua', role: 'Step progression & objective rows' },
+      { path: 'addon/Polestar/UI/Picker.lua', role: 'Category & guide selection browser' },
+      { path: 'addon/Polestar/Nav/Arrow.lua', role: 'Directional waypoint arrow & distance readout' },
+      { path: 'docs/SKINS-API.md', role: 'Theme token & skin registration docs' },
+    ],
+  },
+  'MicrosoftEdge/WebView2Samples': {
+    fullName: 'MicrosoftEdge/WebView2Samples',
+    url: 'https://github.com/MicrosoftEdge/WebView2Samples',
+    description: 'Official sample applications demonstrating Microsoft Edge WebView2 host integration on Windows.',
+    defaultBranch: 'main',
+    license: 'BSD-3-Clause',
+    stars: 2840,
+    latestTag: 'SDK 1.0.2903.40 (Simulated)',
+    lastCommitDate: '2026-12-08',
+    verifiedRelease: 'Official MicrosoftEdge maintainer repository verified',
+    readmeHighlights: [
+      'Demonstrates Win32, WPF, WinUI 3, and IPC WebMessage host messaging.',
+      'Supports suspended visibility / memory reclamation when tabs are hidden.',
+      'Reference only — final desktop host runtime remains Codex decision.',
+    ],
+    keyFiles: [
+      { path: 'GettingStartedGuides/Win32_GettingStarted', role: 'Native Windows host embedding lifecycle' },
+      { path: 'SampleApps/WebView2APISample', role: 'Permissions, downloads, and navigation events' },
+    ],
+  },
+};
+
+export const MOCK_BROWSER_TABS: BrowserTab[] = [
+  {
+    id: 'tab-1',
+    title: 'Microsoft Edge WebView2 Docs',
+    url: 'https://learn.microsoft.com/en-us/microsoft-edge/webview2/',
+    domain: 'learn.microsoft.com',
+    isPrivate: false,
+    isLoading: false,
+    security: 'HTTPS Verified',
+    historyStack: ['sentinel://home', 'https://learn.microsoft.com/en-us/microsoft-edge/webview2/'],
+    historyIndex: 1,
+    pageHeadline: 'Microsoft Edge WebView2 — Native Windows Host Integration Reference',
+    pageExcerpt:
+      'Simulated Chromium-style page preview for Codex handover architecture. WebView2 is evaluated as a lightweight Windows host reference while final runtime selection stays with SENTINEL Core.',
+    pageSections: [
+      {
+        heading: 'Host Architecture Options',
+        body: 'SENTINEL Core (D:\\proyek\\SENTINEL-SIX-FIX) can bind the BrowserAdapter interface to Microsoft Edge WebView2 or a sandboxed Python/native webview process.',
+      },
+      {
+        heading: 'Resource Suspension Policy',
+        body: 'Inactive browser tabs suspend timers and renderer loops automatically so gaming and local AI tasks retain full Ryzen 5 5600GT / GTX 1650M headroom.',
+      },
+    ],
+    summaryText:
+      'Official Microsoft documentation outlining Evergreen WebView2 process isolation, permission hooks, and host-to-UI messaging for Windows desktop apps.',
+    verificationStatus: 'Verified',
+    aiConfidence: 0.95,
+    citations: [
+      {
+        id: 'bcit-1',
+        title: 'Microsoft Learn — WebView2 Runtime Distribution',
+        url: 'https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution',
+        domain: 'learn.microsoft.com',
+        credibility: 'Official Documentation',
+        publishedDate: '2026-11-10',
+        freshness: 'Fresh (37 days ago)',
+        versionVerified: 'Evergreen Runtime 131+',
+        verificationStatus: 'Verified',
+        snippet: 'Evergreen WebView2 ships built-in on Windows 11 systems without bundling duplicate Chromium binaries.',
+      },
+    ],
+    permissions: {
+      javascript: true,
+      cookies: true,
+      downloads: false,
+      cameraMic: false,
+      popups: false,
+    },
+  },
+  {
+    id: 'tab-2',
+    title: 'Polestar-Guides/polestar (GitHub)',
+    url: 'https://github.com/Polestar-Guides/polestar',
+    domain: 'github.com',
+    isPrivate: false,
+    isLoading: false,
+    security: 'HTTPS Verified',
+    historyStack: ['https://github.com/Polestar-Guides/polestar'],
+    historyIndex: 0,
+    pageHeadline: 'Polestar-Guides / polestar — Route & Addon Reference',
+    pageExcerpt:
+      'Simulated repository preview showing Polestar design documentation, GPL-3.0 licensing notice, and addon UI components referenced by the Gaming module.',
+    pageSections: [
+      {
+        heading: 'Repository Structure',
+        body: 'Contains /addon/Polestar/UI/ (GuideFrame.lua, Picker.lua), /addon/Polestar/Nav/Arrow.lua, and /docs/DESIGN.md.',
+      },
+      {
+        heading: 'Licensing & Attribution',
+        body: 'Published under GPL-3.0. SENTINEL implements independent desktop React components without copying Lua/XML source files.',
+      },
+    ],
+    summaryText:
+      'Verified maintainer repository documenting Polestar’s 3-pane guide browser, single-NPC focus layout, and directional arrow telemetry contract.',
+    verificationStatus: 'Verified',
+    aiConfidence: 0.94,
+    citations: [
+      {
+        id: 'bcit-2',
+        title: 'Polestar Repository LICENSE & DESIGN.md',
+        url: 'https://github.com/Polestar-Guides/polestar/blob/next/LICENSE',
+        domain: 'github.com',
+        credibility: 'Verified Maintainer',
+        publishedDate: '2026-12-12',
+        freshness: 'Fresh (5 days ago)',
+        versionVerified: 'next branch',
+        verificationStatus: 'Verified',
+        snippet: 'GPL-3.0 license and architectural guide specifications confirmed.',
+      },
+    ],
+    permissions: {
+      javascript: true,
+      cookies: false,
+      downloads: false,
+      cameraMic: false,
+      popups: false,
+    },
+  },
+];
+
+export const MOCK_BOOKMARKS: BrowserBookmark[] = [
+  { id: 'bm-1', title: 'WebView2 Docs', url: 'https://learn.microsoft.com/en-us/microsoft-edge/webview2/', folder: 'Dev' },
+  { id: 'bm-2', title: 'Polestar GitHub', url: 'https://github.com/Polestar-Guides/polestar', folder: 'Gaming' },
+  { id: 'bm-3', title: 'Polestar Guides', url: 'https://polestar.guide/', folder: 'Gaming' },
+  { id: 'bm-4', title: 'NVIDIA Driver Support', url: 'https://nvidia.com/en-us/support/shader-cache-guide', folder: 'Hardware' },
+  { id: 'bm-5', title: 'AMD Ryzen 5600GT Specs', url: 'https://amd.com/en/products/processors/desktops/ryzen/5600gt', folder: 'Hardware' },
+];
+
+export const MOCK_BROWSER_HISTORY: BrowserHistoryEntry[] = [
+  {
+    id: 'bh-1',
+    title: 'Microsoft Edge WebView2 Docs',
+    url: 'https://learn.microsoft.com/en-us/microsoft-edge/webview2/',
+    timestamp: '08:14',
+    isPrivate: false,
+  },
+  {
+    id: 'bh-2',
+    title: 'Polestar-Guides/polestar (GitHub)',
+    url: 'https://github.com/Polestar-Guides/polestar',
+    timestamp: '08:02',
+    isPrivate: false,
+  },
+  {
+    id: 'bh-3',
+    title: 'NVIDIA Support — Shader Cache Guide',
+    url: 'https://nvidia.com/en-us/support/shader-cache-guide',
+    timestamp: 'Yesterday 21:30',
+    isPrivate: false,
+  },
+];
+
+export const MOCK_DOWNLOADS: BrowserDownloadItem[] = [
+  {
+    id: 'dl-1',
+    filename: 'webview2-architecture-notes.pdf',
+    url: 'https://learn.microsoft.com/en-us/microsoft-edge/webview2/notes.pdf',
+    sizeMb: 2.4,
+    progress: 100,
+    status: 'Completed',
+    requiresApproval: false,
+    timestamp: '08:11',
+  },
+  {
+    id: 'dl-2',
+    filename: 'driver-cleanup-utility.exe',
+    url: 'https://untrusted-downloads.example/driver-cleanup-utility.exe',
+    sizeMb: 18.7,
+    progress: 0,
+    status: 'Blocked (Executable Guard)',
+    requiresApproval: true,
+    timestamp: '07:55',
+  },
+];
+

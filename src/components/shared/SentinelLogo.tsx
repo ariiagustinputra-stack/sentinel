@@ -1,23 +1,31 @@
 import React from 'react';
 
-export const SentinelLogo: React.FC<{ size?: number; className?: string }> = ({ size = 20, className = '' }) => (
+export const SentinelLogo: React.FC<{ size?: number; className?: string }> = ({ size = 22, className = '' }) => (
   <svg
     width={size}
     height={size}
-    viewBox="0 0 24 24"
+    viewBox="0 0 28 28"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     aria-hidden="true"
   >
+    <circle cx="14" cy="14" r="11.5" stroke="var(--sentinel-accent)" strokeOpacity="0.32" strokeWidth="1.25" />
     <path
-      d="M12 2L20 6.2V12.4C20 17.1 16.6 20.8 12 22C7.4 20.8 4 17.1 4 12.4V6.2L12 2Z"
+      d="M14 2.5A11.5 11.5 0 0 1 25.5 14"
       stroke="var(--sentinel-accent)"
-      strokeWidth="1.6"
-      strokeLinejoin="round"
+      strokeWidth="1.75"
+      strokeLinecap="round"
     />
     <path
-      d="M12 6.2L14.1 10.6L18.5 12L14.1 13.4L12 17.8L9.9 13.4L5.5 12L9.9 10.6L12 6.2Z"
+      d="M14 25.5A11.5 11.5 0 0 1 2.5 14"
+      stroke="var(--sentinel-accent)"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+    />
+    <circle cx="14" cy="14" r="7" stroke="var(--sentinel-accent)" strokeOpacity="0.55" strokeWidth="1.2" />
+    <path
+      d="M14 7.8L15.7 12.3L20.2 14L15.7 15.7L14 20.2L12.3 15.7L7.8 14L12.3 12.3L14 7.8Z"
       fill="var(--sentinel-accent)"
     />
   </svg>

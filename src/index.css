@@ -2,38 +2,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --sentinel-navy: #e2e8f0;
-  --sentinel-bg: #f4f6f9;
+  --sentinel-navy: #e6e9f2;
+  --sentinel-bg: #f3f5fa;
   --sentinel-secondary: #ffffff;
-  --sentinel-elevated: #eaeff5;
-  --sentinel-border: rgba(15, 23, 42, 0.1);
-  --sentinel-border-strong: rgba(15, 23, 42, 0.18);
+  --sentinel-elevated: #eceff6;
+  --sentinel-raised: #e1e6f0;
+  --sentinel-border: rgba(15, 23, 42, 0.08);
+  --sentinel-border-strong: rgba(15, 23, 42, 0.16);
   --sentinel-text: #0f172a;
   --sentinel-text-muted: #475569;
   --sentinel-text-subtle: #64748b;
-  --sentinel-accent: #b8860b;
-  --sentinel-accent-soft: rgba(184, 134, 11, 0.12);
-  --sentinel-success: #16a34a;
-  --sentinel-warning: #d97706;
-  --sentinel-error: #dc2626;
-  --sentinel-info: #0284c7;
-  --sentinel-font-display: 'Outfit', system-ui, sans-serif;
-  --sentinel-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --sentinel-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sentinel-accent: #a67c1e;
+  --sentinel-accent-bright: #c59528;
+  --sentinel-accent-soft: rgba(166, 124, 30, 0.12);
+  --sentinel-success: #22c55e;
+  --sentinel-warning: #f59e0b;
+  --sentinel-error: #ef4444;
+  --sentinel-info: #38bdf8;
+  --sentinel-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sentinel-font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sentinel-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 .dark {
+  color-scheme: dark;
   --sentinel-navy: #0b1120;
   --sentinel-bg: #0f172a;
-  --sentinel-secondary: #151e2e;
-  --sentinel-elevated: #1c2638;
-  --sentinel-border: rgba(241, 245, 249, 0.08);
-  --sentinel-border-strong: rgba(241, 245, 249, 0.16);
-  --sentinel-text: #f1f5f9;
-  --sentinel-text-muted: #94a3b8;
-  --sentinel-text-subtle: #64748b;
+  --sentinel-secondary: #131b2e;
+  --sentinel-elevated: #182236;
+  --sentinel-raised: #1e2a42;
+  --sentinel-border: rgba(255, 255, 255, 0.06);
+  --sentinel-border-strong: rgba(255, 255, 255, 0.12);
+  --sentinel-text: #f3f5f9;
+  --sentinel-text-muted: #9aa5b8;
+  --sentinel-text-subtle: #68748b;
   --sentinel-accent: #d4af37;
-  --sentinel-accent-soft: rgba(212, 175, 55, 0.14);
+  --sentinel-accent-bright: #e5c76b;
+  --sentinel-accent-soft: rgba(212, 175, 55, 0.12);
   --sentinel-success: #22c55e;
   --sentinel-warning: #f59e0b;
   --sentinel-error: #ef4444;
@@ -41,16 +46,19 @@
 }
 
 [data-accent="azure"] {
-  --sentinel-accent: #38bdf8;
-  --sentinel-accent-soft: rgba(56, 189, 248, 0.14);
+  --sentinel-accent: #60a5fa;
+  --sentinel-accent-bright: #93c5fd;
+  --sentinel-accent-soft: rgba(96, 165, 250, 0.14);
 }
 [data-accent="emerald"] {
-  --sentinel-accent: #22c55e;
-  --sentinel-accent-soft: rgba(34, 197, 94, 0.14);
+  --sentinel-accent: #34d399;
+  --sentinel-accent-bright: #6ee7b7;
+  --sentinel-accent-soft: rgba(52, 211, 153, 0.14);
 }
 [data-accent="amber"] {
-  --sentinel-accent: #f59e0b;
-  --sentinel-accent-soft: rgba(245, 158, 11, 0.14);
+  --sentinel-accent: #fbbf24;
+  --sentinel-accent-bright: #fcd34d;
+  --sentinel-accent-soft: rgba(251, 191, 36, 0.14);
 }
 
 html,
@@ -61,7 +69,10 @@ body,
   background-color: var(--sentinel-navy);
   color: var(--sentinel-text);
   font-family: var(--sentinel-font-body);
+  font-size: 13px;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  letter-spacing: -0.005em;
+  overflow: hidden;
 }
 
 .font-display {
@@ -77,20 +88,92 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle native desktop scrollbars */
+.label-micro {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sentinel-text-subtle);
+}
+
+.metric-display {
+  font-family: var(--sentinel-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.matte-card {
+  background-color: var(--sentinel-secondary);
+  border: 1px solid var(--sentinel-border);
+  border-radius: 12px;
+}
+
+.matte-card-elevated {
+  background-color: var(--sentinel-elevated);
+  border: 1px solid var(--sentinel-border);
+  border-radius: 12px;
+}
+
+/* Lightweight compositor-only AI Orb animations (transform & opacity only) */
+@keyframes sentinel-orb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sentinel-orb-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sentinel-orb-breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.84;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+.sentinel-orb-ring-cw {
+  animation: sentinel-orb-spin 28s linear infinite;
+  will-change: transform;
+}
+
+.sentinel-orb-ring-ccw {
+  animation: sentinel-orb-spin-reverse 40s linear infinite;
+  will-change: transform;
+}
+
+.sentinel-orb-core {
+  animation: sentinel-orb-breathe 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Ultra-thin native desktop scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
-  border-radius: 3px;
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(148, 163, 184, 0.38);
 }
 
 /* Reduced motion compliance */

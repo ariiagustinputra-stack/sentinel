@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Download, Edit3, Save, Search, Trash2, X } from 'lucide-react';
 import { useSentinel } from '../context/SentinelContext';
 import type { MemoryItem } from '../types/sentinel';
-import { Panel, SectionHeader, ToggleSwitch } from '../components/shared/UiPrimitives';
+import { SectionHeader, ToggleSwitch } from '../components/shared/UiPrimitives';
 
 const MEMORY_CATEGORIES: ('All' | MemoryItem['category'])[] = [
   'All',
@@ -64,14 +64,14 @@ export const SmartMemoryModule: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <SectionHeader
         title="Smart Memory"
         subtitle="Transparent personal memory records. Only items provided by SENTINEL Core or edited by you appear here."
         simulated
         actions={
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2 text-[12px]">
               <span className="text-[var(--sentinel-text-muted)]">Memory Active</span>
               <ToggleSwitch
                 checked={settings.privacy.memoryPersistencePermitted}
@@ -84,7 +84,7 @@ export const SmartMemoryModule: React.FC = () => {
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--sentinel-border-strong)] text-xs text-[var(--sentinel-text)] hover:border-[var(--sentinel-accent)]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--sentinel-border-strong)] bg-[var(--sentinel-secondary)] text-[12px] font-medium text-[var(--sentinel-text)] hover:border-[var(--sentinel-accent)] transition-colors"
             >
               <Download className="w-3.5 h-3.5 text-[var(--sentinel-accent)]" /> Export JSON
             </button>
@@ -92,43 +92,46 @@ export const SmartMemoryModule: React.FC = () => {
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Categories Sidebar */}
-        <Panel className="lg:col-span-3 p-3 space-y-2">
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[var(--sentinel-text-muted)]" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search memories…"
-              className="w-full pl-8 pr-2.5 py-1.5 rounded border border-[var(--sentinel-border)] bg-[var(--sentinel-bg)] text-xs text-[var(--sentinel-text)]"
-            />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        {/* Left Categories Rail */}
+        <aside className="lg:col-span-3 matte-card overflow-hidden">
+          <div className="p-3.5 border-b border-[var(--sentinel-border)]">
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-[var(--sentinel-text-muted)]" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search memories…"
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[var(--sentinel-border)] bg-[#0B1120]/60 text-[12px] text-[var(--sentinel-text)] focus:outline-none focus:border-[var(--sentinel-accent)]"
+              />
+            </div>
           </div>
 
-          <div className="space-y-0.5 pt-1">
+          <div className="p-2 space-y-0.5">
             {MEMORY_CATEGORIES.map((cat) => {
               const count = cat === 'All' ? memories.length : memories.filter((m) => m.category === cat).length;
+              const active = category === cat;
               return (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded text-xs text-left transition-colors ${
-                    category === cat
-                      ? 'bg-[var(--sentinel-elevated)] text-[var(--sentinel-accent)] font-medium'
-                      : 'text-[var(--sentinel-text-muted)] hover:text-[var(--sentinel-text)]'
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-[10px] text-[12px] text-left transition-colors ${
+                    active
+                      ? 'bg-[var(--sentinel-accent-soft)] text-[var(--sentinel-accent)] font-medium border border-[var(--sentinel-accent)]/25'
+                      : 'text-[var(--sentinel-text-muted)] border border-transparent hover:text-[var(--sentinel-text)] hover:bg-[var(--sentinel-elevated)]/60'
                   }`}
                 >
                   <span className="truncate">{cat}</span>
-                  <span className="font-mono-tabular text-[11px]">{count}</span>
+                  <span className="font-mono-tabular text-[11px] shrink-0">{count}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="pt-3 border-t border-[var(--sentinel-border)] space-y-1.5 text-xs">
-            <label className="flex items-center justify-between text-[var(--sentinel-text-muted)]">
+          <div className="p-4 border-t border-[var(--sentinel-border)] bg-[#0B1120]/30 text-[12px]">
+            <label className="flex items-center justify-between gap-2 text-[var(--sentinel-text-muted)]">
               <span>Retention Window</span>
               <select
                 value={settings.privacy.retentionDays}
@@ -138,7 +141,7 @@ export const SmartMemoryModule: React.FC = () => {
                     privacy: { ...settings.privacy, retentionDays: Number(e.target.value) },
                   })
                 }
-                className="px-2 py-1 rounded border border-[var(--sentinel-border)] bg-[var(--sentinel-bg)] text-[var(--sentinel-text)]"
+                className="px-2.5 py-1 rounded-lg border border-[var(--sentinel-border)] bg-[var(--sentinel-elevated)] text-[11.5px] font-mono-tabular text-[var(--sentinel-text)]"
               >
                 <option value={7}>7 days</option>
                 <option value={30}>30 days</option>
@@ -147,92 +150,100 @@ export const SmartMemoryModule: React.FC = () => {
               </select>
             </label>
           </div>
-        </Panel>
+        </aside>
 
-        {/* Memory Cards */}
-        <div className="lg:col-span-9 space-y-3">
+        {/* Right Chronological Memory Ledger */}
+        <section className="lg:col-span-9 matte-card overflow-hidden">
           {filtered.length === 0 ? (
-            <Panel className="p-8 text-center text-xs text-[var(--sentinel-text-muted)]">
+            <div className="p-10 text-center text-[13px] text-[var(--sentinel-text-muted)]">
               No memory entries match your current search or category filter.
-            </Panel>
+            </div>
           ) : (
-            filtered.map((mem) => {
-              const isEditing = editingId === mem.id;
-              return (
-                <Panel key={mem.id} className="p-4 space-y-2.5">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-[11px] text-[var(--sentinel-text-muted)]">
-                        {mem.category} · Source: {mem.source} · Created {mem.createdAt} · Updated {mem.updatedAt}
-                      </p>
-                      <h3 className="mt-1 text-sm font-semibold text-[var(--sentinel-text)]">{mem.title}</h3>
-                    </div>
+            <div className="divide-y divide-[var(--sentinel-border)]">
+              {filtered.map((mem) => {
+                const isEditing = editingId === mem.id;
+                return (
+                  <div key={mem.id} className="px-5 py-4 space-y-2 hover:bg-[var(--sentinel-elevated)]/25 transition-colors">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-mono-tabular text-[var(--sentinel-text-subtle)]">
+                          {mem.category} · Source: {mem.source} · Created {mem.createdAt} · Updated {mem.updatedAt}
+                        </p>
+                        <h3 className="mt-0.5 font-display text-[14.5px] font-semibold text-[var(--sentinel-text)]">
+                          {mem.title}
+                        </h3>
+                      </div>
 
-                    <div className="flex items-center gap-2">
-                      <ToggleSwitch
-                        checked={mem.enabled}
-                        onChange={(v) =>
-                          setMemories((prev) => prev.map((m) => (m.id === mem.id ? { ...m, enabled: v } : m)))
-                        }
-                        label={`Enable ${mem.title}`}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEditingId(mem.id);
-                          setEditContent(mem.content);
-                        }}
-                        aria-label="Edit memory"
-                        className="p-1.5 rounded text-[var(--sentinel-text-muted)] hover:text-[var(--sentinel-text)] hover:bg-[var(--sentinel-elevated)]"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(mem.id)}
-                        aria-label="Delete memory"
-                        className="p-1.5 rounded text-[var(--sentinel-text-muted)] hover:text-[#EF4444] hover:bg-[var(--sentinel-elevated)]"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {isEditing ? (
-                    <div className="space-y-2">
-                      <textarea
-                        rows={2}
-                        value={editContent}
-                        onChange={(e) => setEditContent(e.target.value)}
-                        className="w-full p-2 rounded border border-[var(--sentinel-accent)] bg-[var(--sentinel-bg)] text-xs text-[var(--sentinel-text)]"
-                      />
-                      <div className="flex justify-end gap-2">
+                      <div className="flex items-center gap-2 shrink-0">
+                        <ToggleSwitch
+                          checked={mem.enabled}
+                          onChange={(v) =>
+                            setMemories((prev) => prev.map((m) => (m.id === mem.id ? { ...m, enabled: v } : m)))
+                          }
+                          label={`Enable ${mem.title}`}
+                        />
                         <button
                           type="button"
-                          onClick={() => setEditingId(null)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[var(--sentinel-border)] text-xs"
+                          onClick={() => {
+                            setEditingId(mem.id);
+                            setEditContent(mem.content);
+                          }}
+                          aria-label="Edit memory"
+                          className="p-1.5 rounded-lg text-[var(--sentinel-text-muted)] hover:text-[var(--sentinel-text)] hover:bg-[var(--sentinel-elevated)] transition-colors"
                         >
-                          <X className="w-3 h-3" /> Cancel
+                          <Edit3 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleSaveEdit(mem.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--sentinel-accent)] text-[#0B1120] text-xs font-semibold"
+                          onClick={() => handleDelete(mem.id)}
+                          aria-label="Delete memory"
+                          className="p-1.5 rounded-lg text-[var(--sentinel-text-muted)] hover:text-[#EF4444] hover:bg-[var(--sentinel-elevated)] transition-colors"
                         >
-                          <Save className="w-3 h-3" /> Save
+                          <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
-                  ) : (
-                    <p className={`text-xs leading-relaxed ${mem.enabled ? 'text-[var(--sentinel-text)]' : 'text-[var(--sentinel-text-muted)] opacity-60'}`}>
-                      {mem.content}
-                    </p>
-                  )}
-                </Panel>
-              );
-            })
+
+                    {isEditing ? (
+                      <div className="space-y-2 pt-1">
+                        <textarea
+                          rows={3}
+                          value={editContent}
+                          onChange={(e) => setEditContent(e.target.value)}
+                          className="w-full p-3 rounded-lg border border-[var(--sentinel-accent)] bg-[#0B1120]/70 text-[13px] text-[var(--sentinel-text)] focus:outline-none"
+                        />
+                        <div className="flex justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setEditingId(null)}
+                            className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-[var(--sentinel-border)] text-[12px] text-[var(--sentinel-text)]"
+                          >
+                            <X className="w-3.5 h-3.5" /> Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleSaveEdit(mem.id)}
+                            className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[var(--sentinel-accent)] text-[#0B1120] text-[12px] font-semibold"
+                          >
+                            <Save className="w-3.5 h-3.5" /> Save
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <p
+                        className={`text-[13px] leading-relaxed ${
+                          mem.enabled ? 'text-[var(--sentinel-text)]' : 'text-[var(--sentinel-text-muted)] opacity-60'
+                        }`}
+                      >
+                        {mem.content}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           )}
-        </div>
+        </section>
       </div>
     </div>
   );

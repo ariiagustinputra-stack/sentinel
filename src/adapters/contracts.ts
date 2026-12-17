@@ -4,17 +4,25 @@ import type {
   CaptureMode,
   CoachVerdict,
   ConversationThread,
+  GitHubRepoSnapshot,
   MemoryItem,
   MusicTrack,
+  NavSectionId,
   NotificationItem,
   PolestarGuide,
   ProcessItem,
   ProjectItem,
+  ReaderDocument,
+  ResearchCitation,
+  ResearchMode,
+  ResearchReport,
+  SearchProvider,
   SentinelSettings,
   StorageDrive,
   SystemMetrics,
   TrayStatusState,
   TroubleshootingIssue,
+  VerificationStatus,
   WindowsDiagnosticEvent,
 } from '../types/sentinel';
 
@@ -56,6 +64,72 @@ export interface IAIRequestAdapter {
   }): Promise<AdapterResult<{ reply: string; confidence: number; evidence: string[] }>>;
   stopGeneration(threadId: string): Promise<void>;
   testProviderConnection(provider: string): Promise<AdapterResult<{ latencyMs: number; message: string }>>;
+}
+
+export interface IInternetResearchAdapter {
+  getStatus(): Promise<
+    AdapterResult<{
+      online: boolean;
+      internetEnabled: boolean;
+      localFirstActive: boolean;
+      networkUsageMbToday: number;
+      cacheSizeMb: number;
+      activeProvider: SearchProvider;
+    }>
+  >;
+  runResearch(params: {
+    query: string;
+    mode: ResearchMode;
+    originModule: NavSectionId;
+  }): Promise<AdapterResult<ResearchReport>>;
+  readWebsite(url: string): Promise<AdapterResult<ReaderDocument>>;
+  exploreGitHubRepo(repoSlugOrUrl: string): Promise<AdapterResult<GitHubRepoSnapshot>>;
+  cancelResearch(researchId: string): Promise<AdapterResult<void>>;
+  clearCache(): Promise<AdapterResult<void>>;
+}
+
+/**
+ * Native Browser Adapter Contract for Codex Desktop Host Integration.
+ * Note: Microsoft Edge WebView2 is documented as a potential Windows runtime reference,
+ * with final host/engine selection owned by SENTINEL Core (Codex).
+ */
+export interface BrowserAdapter {
+  getRuntimeInfo(): Promise<
+    AdapterResult<{
+      referenceEngine: string;
+      runtimeDecisionOwner: 'Codex';
+      activeRenderer: 'Frontend Prototype' | 'Native Host';
+      suspendedWhenInactive: boolean;
+    }>
+  >;
+  navigate(tabId: string, urlOrQuery: string): Promise<AdapterResult<{ url: string; title: string }>>;
+  summarizeCurrentPage(params: {
+    url: string;
+    title: string;
+  }): Promise<
+    AdapterResult<{
+      summary: string;
+      verifiedClaims: string[];
+      unverifiedClaims: string[];
+      citations: ResearchCitation[];
+    }>
+  >;
+  verifyPageInformation(url: string): Promise<
+    AdapterResult<{
+      status: VerificationStatus;
+      confidence: number;
+      citations: ResearchCitation[];
+      safetyNote: string;
+    }>
+  >;
+  openExternalBrowser(url: string): Promise<AdapterResult<{ launched: boolean; message: string }>>;
+  requestDownloadApproval(downloadId: string): Promise<
+    AdapterResult<{
+      approved: boolean;
+      autoExecutePrevented: true;
+      message: string;
+    }>
+  >;
 }
 
 export interface ILiveCaptureAdapter {

@@ -15,4 +15,6 @@ All simulated datasets reside in `src/data/mockData.ts` and are served through `
 | Smart Memory | `MOCK_MEMORIES` | 10-category personal memory records |
 | Activity History | `MOCK_ACTIVITY_HISTORY` | Timeline events across System, Gaming, Entertainment, Projects |
 | Notifications | `MOCK_NOTIFICATIONS` | Proactive notification samples |
-| Default Settings | `DEFAULT_SETTINGS` | Drive D: default directories, Super Optimal profile, Dark/Gold tokens |
+| Internet Research | `MOCK_RESEARCH_REPORTS`, `MOCK_READER_DOCS`, `MOCK_GITHUB_REPOS` | Simulated web search/deep research citations, sanitized reader docs, and GitHub repo snapshots |
+| Integrated Browser | `MOCK_BROWSER_TABS`, `MOCK_BOOKMARKS`, `MOCK_BROWSER_HISTORY`, `MOCK_DOWNLOADS` | Simulated Chromium-style browser tabs, bookmarks, history, and download guard entries |
+| Default Settings | `DEFAULT_SETTINGS` | Drive D: default directories, Internet privacy/domain/download defaults, Super Optimal profile, Dark/Gold tokens |

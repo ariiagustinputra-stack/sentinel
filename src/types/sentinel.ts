@@ -1,6 +1,8 @@
 export type NavSectionId =
   | 'overview'
   | 'assistant'
+  | 'internet-intelligence'
+  | 'browser'
   | 'computer'
   | 'gaming'
   | 'entertainment'
@@ -10,7 +12,44 @@ export type NavSectionId =
   | 'history'
   | 'settings';
 
-export type WindowViewportMode = 'responsive' | '1920x1080' | '1366x768' | 'compact';
+export type WindowViewportMode = 'responsive' | '1280x720' | '1366x768' | '1920x1080' | '2560x1440' | 'compact';
+
+export type OverlayId = 'quest-guide' | 'nav-arrow' | 'ai-assistant' | 'mini-player' | 'notifications';
+export type OverlayFontSize = 'sm' | 'md' | 'lg';
+
+export interface OverlayWindowConfig {
+  id: OverlayId;
+  label: string;
+  visible: boolean;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  minWidth: number;
+  minHeight: number;
+  opacity: number;
+  locked: boolean;
+  compact: boolean;
+  fontSize: OverlayFontSize;
+  clickThrough: boolean;
+  alwaysOnTop: boolean;
+}
+
+export type QuestSimStatus =
+  | 'Available'
+  | 'Accepted'
+  | 'In Progress'
+  | 'Ready to Turn In'
+  | 'Turned In'
+  | 'Deviation Detected';
+
+export interface QuestSimEvent {
+  id: string;
+  timestamp: string;
+  event: string;
+  detail: string;
+  autoProgressed?: boolean;
+}
 
 export type TrayStatusState =
   | 'Idle'
@@ -21,7 +60,13 @@ export type TrayStatusState =
   | 'Paused'
   | 'Offline';
 
-export type CaptureMode = 'OFF' | 'OCR ONLY' | 'VISION ONLY' | 'HYBRID' | 'AUTO';
+export type CaptureMode = 'Off' | 'Live Intelligence' | 'Adaptive' | 'Local Only' | 'AI Assisted';
+
+export type LiveIntelligenceState = 'Active' | 'Paused' | 'Offline';
+export type GameDetectionState = 'Connected' | 'Not Detected';
+export type GuideEngineState = 'Tracking' | 'Updating' | 'Waiting for Evidence';
+export type AIAdvisorState = 'Standby' | 'Analyzing' | 'Advising';
+export type ProcessingState = 'Local' | 'AI Assisted';
 
 export type CoachVerdict = 'CORRECT' | 'SUBOPTIMAL' | 'INCORRECT' | 'INSUFFICIENT_EVIDENCE';
 
@@ -37,6 +82,149 @@ export type ThemeMode = 'dark' | 'light' | 'system';
 export type AccentPreset = 'gold' | 'azure' | 'emerald' | 'amber';
 export type PerformanceProfile = 'Super Optimal' | 'Balanced' | 'Gaming' | 'Power Saving';
 export type UiDensity = 'compact' | 'comfortable';
+
+export type ResearchMode = 'Web Search' | 'Deep Research' | 'Website Reader' | 'GitHub Explorer';
+
+export type SearchProvider =
+  | 'DuckDuckGo'
+  | 'Brave Search'
+  | 'SearXNG (Self-Hosted)'
+  | 'Tavily (Free Tier)'
+  | 'GitHub REST/GraphQL';
+
+export type SourceCredibility =
+  | 'Official Documentation'
+  | 'Verified Maintainer'
+  | 'Community / Forum'
+  | 'Unverified Web Content';
+
+export type VerificationStatus =
+  | 'Verified'
+  | 'Partially Verified'
+  | 'Unverified'
+  | 'Conflict Detected';
+
+export interface ResearchCitation {
+  id: string;
+  title: string;
+  url: string;
+  domain: string;
+  credibility: SourceCredibility;
+  publishedDate: string;
+  freshness: string;
+  versionVerified?: string;
+  verificationStatus: VerificationStatus;
+  snippet: string;
+}
+
+export interface ResearchReport {
+  id: string;
+  query: string;
+  mode: ResearchMode;
+  originModule: NavSectionId;
+  timestamp: string;
+  status: 'complete' | 'running' | 'cancelled';
+  progressPercent: number;
+  progressStep: string;
+  aiConfidence: number;
+  verifiedSummary: string;
+  unverifiedNotes: string[];
+  localCheckNote: string;
+  citations: ResearchCitation[];
+}
+
+export interface ReaderDocument {
+  url: string;
+  domain: string;
+  title: string;
+  publishedDate: string;
+  freshness: string;
+  credibility: SourceCredibility;
+  verificationStatus: VerificationStatus;
+  untrustedBanner: string;
+  extractedSections: { heading: string; body: string }[];
+  safetyFlags: string[];
+}
+
+export interface GitHubRepoSnapshot {
+  fullName: string;
+  url: string;
+  description: string;
+  defaultBranch: string;
+  license: string;
+  stars: number;
+  latestTag: string;
+  lastCommitDate: string;
+  verifiedRelease: string;
+  readmeHighlights: string[];
+  keyFiles: { path: string; role: string }[];
+}
+
+export interface ResearchRequestPayload {
+  query: string;
+  mode: ResearchMode;
+  originModule: NavSectionId;
+}
+
+export interface BrowserSitePermissions {
+  javascript: boolean;
+  cookies: boolean;
+  downloads: boolean;
+  cameraMic: boolean;
+  popups: boolean;
+}
+
+export interface BrowserTab {
+  id: string;
+  title: string;
+  url: string;
+  domain: string;
+  isPrivate: boolean;
+  isLoading: boolean;
+  security: 'HTTPS Verified' | 'Local / Internal' | 'Untrusted Origin';
+  historyStack: string[];
+  historyIndex: number;
+  pageHeadline: string;
+  pageExcerpt: string;
+  pageSections: { heading: string; body: string }[];
+  summaryText: string;
+  verificationStatus: VerificationStatus;
+  aiConfidence: number;
+  citations: ResearchCitation[];
+  permissions: BrowserSitePermissions;
+}
+
+export interface BrowserBookmark {
+  id: string;
+  title: string;
+  url: string;
+  folder: string;
+}
+
+export interface BrowserHistoryEntry {
+  id: string;
+  title: string;
+  url: string;
+  timestamp: string;
+  isPrivate: boolean;
+}
+
+export interface BrowserDownloadItem {
+  id: string;
+  filename: string;
+  url: string;
+  sizeMb: number;
+  progress: number;
+  status: 'Queued' | 'Completed' | 'Blocked (Executable Guard)';
+  requiresApproval: boolean;
+  timestamp: string;
+}
+
+export interface BrowserRequestPayload {
+  url?: string;
+  query?: string;
+  privateMode?: boolean;
+}
 
 export interface SystemMetrics {
   cpuName: string;
@@ -309,6 +497,21 @@ export interface SentinelSettings {
     exceptionDrivenAi: boolean;
     zeroIdleRequests: boolean;
     freeProviderOnly: boolean;
+  };
+  internet: {
+    enabled: boolean;
+    autoResearchWhenInsufficient: boolean;
+    searchProvider: SearchProvider;
+    freeProviderOnly: boolean;
+    requestTimeoutSec: number;
+    networkUsageMbToday: number;
+    allowedDomains: string[];
+    blockedDomains: string[];
+    downloadPermission: 'Always Ask' | 'Block Executables' | 'Disabled';
+    keepResearchHistory: boolean;
+    cacheEnabled: boolean;
+    cacheSizeMb: number;
+    externalDataSharingPermitted: boolean;
   };
   liveCapture: {
     captureSource: string;

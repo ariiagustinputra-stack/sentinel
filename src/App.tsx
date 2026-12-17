@@ -38,17 +38,27 @@ const ActivityHistoryModule = lazy(() =>
 const SettingsModule = lazy(() =>
   import('./modules/SettingsModule').then((m) => ({ default: m.SettingsModule }))
 );
+const InternetIntelligenceModule = lazy(() =>
+  import('./modules/InternetIntelligenceModule').then((m) => ({ default: m.InternetIntelligenceModule }))
+);
+const BrowserModule = lazy(() =>
+  import('./modules/BrowserModule').then((m) => ({ default: m.BrowserModule }))
+);
 
 const DesktopShell: React.FC = () => {
   const { activeSection, viewportMode, windowMaximized } = useSentinel();
 
   const frameClass =
     viewportMode === 'compact'
-      ? 'max-w-[960px] h-[720px] mx-auto my-auto border border-[var(--sentinel-border-strong)] rounded-lg shadow-2xl'
+      ? 'max-w-[960px] h-[720px] mx-auto my-auto border border-[var(--sentinel-border-strong)] shadow-2xl'
+      : viewportMode === '1280x720'
+      ? 'max-w-[1280px] h-[720px] mx-auto my-auto border border-[var(--sentinel-border-strong)] shadow-2xl'
       : viewportMode === '1366x768'
-      ? 'max-w-[1366px] h-[768px] mx-auto my-auto border border-[var(--sentinel-border-strong)] rounded-lg shadow-2xl'
+      ? 'max-w-[1366px] h-[768px] mx-auto my-auto border border-[var(--sentinel-border-strong)] shadow-2xl'
+      : viewportMode === '2560x1440' && !windowMaximized
+      ? 'max-w-[2560px] h-full mx-auto border-x border-[var(--sentinel-border)]'
       : viewportMode === '1920x1080' && !windowMaximized
-      ? 'max-w-[1920px] h-full mx-auto border border-[var(--sentinel-border)]'
+      ? 'max-w-[1920px] h-full mx-auto border-x border-[var(--sentinel-border)]'
       : 'w-full h-full';
 
   const renderActiveModule = () => {
@@ -71,6 +81,10 @@ const DesktopShell: React.FC = () => {
         return <SmartMemoryModule />;
       case 'history':
         return <ActivityHistoryModule />;
+      case 'internet-intelligence':
+        return <InternetIntelligenceModule />;
+      case 'browser':
+        return <BrowserModule />;
       case 'settings':
         return <SettingsModule />;
       default:
@@ -85,20 +99,20 @@ const DesktopShell: React.FC = () => {
 
         <div className="flex-1 min-h-0 flex overflow-hidden">
           <SidebarNav />
-          <main className="flex-1 min-w-0 overflow-y-auto p-5 lg:p-6">
-            <div className="max-w-[1440px] mx-auto">
-              <Suspense
-                fallback={
+          <main className="flex-1 min-w-0 min-h-0 overflow-y-auto p-4 bg-[var(--sentinel-bg)]">
+            <Suspense
+              fallback={
+                <div className="p-2">
                   <StateBanner
                     kind="loading"
-                    title="Loading module…"
-                    description="Lazy-loading active workspace view to preserve memory."
+                    title="Loading workspace…"
+                    description="Lazy-loading active workstation module."
                   />
-                }
-              >
-                {renderActiveModule()}
-              </Suspense>
-            </div>
+                </div>
+              }
+            >
+              {renderActiveModule()}
+            </Suspense>
           </main>
         </div>
 

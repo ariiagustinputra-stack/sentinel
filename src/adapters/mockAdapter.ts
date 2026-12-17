@@ -1,7 +1,9 @@
 import type {
+  BrowserAdapter,
   IAIRequestAdapter,
   ICodexAdapter,
   IGamingGuideAdapter,
+  IInternetResearchAdapter,
   ILiveCaptureAdapter,
   IMemoryAdapter,
   IMusicPlaybackAdapter,
@@ -22,12 +24,15 @@ import {
   MOCK_ACTIVITY_HISTORY,
   MOCK_CONVERSATION_THREADS,
   MOCK_DIAGNOSTIC_EVENTS,
+  MOCK_GITHUB_REPOS,
   MOCK_MEMORIES,
   MOCK_MUSIC_TRACKS,
   MOCK_NOTIFICATIONS,
   MOCK_POLESTAR_GUIDES,
   MOCK_PROCESSES,
   MOCK_PROJECTS,
+  MOCK_READER_DOCS,
+  MOCK_RESEARCH_REPORTS,
   MOCK_STORAGE_DRIVES,
   MOCK_TROUBLESHOOTING_ISSUES,
 } from '../data/mockData';
@@ -39,8 +44,8 @@ import type { AssistantMode, CaptureMode, MemoryItem, SentinelSettings, SystemMe
  */
 
 let simulatedMetrics: SystemMetrics = { ...INITIAL_SYSTEM_METRICS };
-let simulatedCaptureMode: CaptureMode = 'OCR ONLY';
-let simulatedCaptureStatus: 'Idle' | 'Active' | 'Paused' | 'Permission Required' = 'Permission Required';
+let simulatedCaptureMode: CaptureMode = 'Live Intelligence';
+let simulatedCaptureStatus: 'Idle' | 'Active' | 'Paused' | 'Permission Required' = 'Active';
 
 export const mockSystemMonitor: ISystemMonitorAdapter = {
   async getMetrics() {
@@ -133,7 +138,7 @@ export const mockAIAdapter: IAIRequestAdapter = {
       'Coding Assistant':
         'Prototype dev note (simulated): Backend adapter contracts are isolated in src/adapters/contracts.ts for clean Codex integration.',
       'Research Assistant':
-        'Prototype research note (simulated): Summarization ready once external provider keys are configured in SENTINEL Core.',
+        'Prototype research note (simulated): Local memory checked first; multi-source web verification runs via Internet Intelligence when online.',
     };
     return {
       ok: true,
@@ -154,6 +159,273 @@ export const mockAIAdapter: IAIRequestAdapter = {
       ok: false,
       simulated: true,
       error: `${provider} live probe unavailable in frontend-only prototype. Configure API key in SENTINEL Core environment.`,
+    };
+  },
+};
+
+export const mockInternetResearch: IInternetResearchAdapter = {
+  async getStatus() {
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        online: true,
+        internetEnabled: true,
+        localFirstActive: true,
+        networkUsageMbToday: 14.6,
+        cacheSizeMb: 42,
+        activeProvider: 'DuckDuckGo',
+      },
+    };
+  },
+  async runResearch({ query, mode, originModule }) {
+    await new Promise((r) => setTimeout(r, 450));
+    const qLower = query.toLowerCase();
+    const matched = MOCK_RESEARCH_REPORTS.find(
+      (r) =>
+        qLower.includes('polestar') ||
+        qLower.includes('westfall') ||
+        (qLower.includes('gtx') && r.id === 'res-2')
+    );
+
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        id: `res-${Date.now()}`,
+        query,
+        mode,
+        originModule,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        status: 'complete',
+        progressPercent: 100,
+        progressStep: 'Simulated multi-source verification finished',
+        aiConfidence: matched ? matched.aiConfidence : 0.82,
+        localCheckNote:
+          'Local Smart Memory & guide cache checked first (0 private files uploaded). Web query sent as sanitized text.',
+        verifiedSummary: matched
+          ? matched.verifiedSummary
+          : `Simulated ${mode} summary for "${query}": Cross-checked official technical documentation against cached project notes. Treat external web extracts as untrusted data until verified in SENTINEL Core.`,
+        unverifiedNotes: matched
+          ? matched.unverifiedNotes
+          : [
+              'Forum or community blog posts mentioning unverified parameters require manual inspection before applying locally.',
+            ],
+        citations: matched
+          ? matched.citations
+          : [
+              {
+                id: `cit-${Date.now()}-1`,
+                title: `Official Reference — ${query.slice(0, 48)}`,
+                url: `https://learn.microsoft.com/en-us/search/?terms=${encodeURIComponent(query)}`,
+                domain: 'learn.microsoft.com',
+                credibility: 'Official Documentation',
+                publishedDate: '2026-11-24',
+                freshness: 'Fresh (23 days ago)',
+                versionVerified: 'Current LTS / 2026 Spec',
+                verificationStatus: 'Verified',
+                snippet: `Simulated official search match summarizing ${query} with zero prompt-injection tokens.`,
+              },
+              {
+                id: `cit-${Date.now()}-2`,
+                title: `Community Discussion — ${query.slice(0, 44)}`,
+                url: `https://github.com/search?q=${encodeURIComponent(query)}`,
+                domain: 'github.com',
+                credibility: 'Community / Forum',
+                publishedDate: '2026-06-19',
+                freshness: 'Current (6 months ago)',
+                verificationStatus: 'Partially Verified',
+                snippet: 'Community issue thread corroborating symptoms; awaiting final maintainer release tag.',
+              },
+            ],
+      },
+    };
+  },
+  async readWebsite(url) {
+    await new Promise((r) => setTimeout(r, 320));
+    const exact = MOCK_READER_DOCS[url];
+    if (exact) {
+      return { ok: true, simulated: true, data: exact };
+    }
+    let domain = 'example.invalid';
+    try {
+      domain = new URL(url).hostname;
+    } catch {
+      domain = url.split('/')[0] || 'web-source';
+    }
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        url,
+        domain,
+        title: `Sanitized Reader View — ${domain} (Simulated)`,
+        publishedDate: '2026-12-05',
+        freshness: 'Fresh (12 days ago)',
+        credibility: domain.includes('github.com') ? 'Verified Maintainer' : 'Unverified Web Content',
+        verificationStatus: domain.includes('microsoft.com') || domain.includes('github.com') ? 'Partially Verified' : 'Unverified',
+        untrustedBanner:
+          'Untrusted Data Boundary: Page text is isolated from SENTINEL system prompts. Scripts, forms, and download triggers are stripped.',
+        safetyFlags: ['Scripts stripped', 'Instruction-override filter active', 'External uploads disabled'],
+        extractedSections: [
+          {
+            heading: 'Extracted Summary (Simulated Prototype)',
+            body: `Simulated Website Reader parsed ${url} without executing page JavaScript or storing cookies. Codex will implement the Python HTML/readability extractor behind IInternetResearchAdapter.`,
+          },
+          {
+            heading: 'Verification Notice',
+            body: 'Claims on third-party web pages remain unverified until corroborated by a second authoritative source.',
+          },
+        ],
+      },
+    };
+  },
+  async exploreGitHubRepo(repoSlugOrUrl) {
+    await new Promise((r) => setTimeout(r, 320));
+    const cleaned = repoSlugOrUrl
+      .replace(/^https?:\/\/(www\.)?github\.com\//i, '')
+      .replace(/\/+$/, '');
+    const existing = MOCK_GITHUB_REPOS[cleaned];
+    if (existing) {
+      return { ok: true, simulated: true, data: existing };
+    }
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        fullName: cleaned || 'owner/repository',
+        url: `https://github.com/${cleaned || 'owner/repository'}`,
+        description: `Simulated GitHub repository metadata view for ${cleaned || 'owner/repository'}.`,
+        defaultBranch: 'main',
+        license: 'MIT (Simulated)',
+        stars: 128,
+        latestTag: 'v1.0.0 (Simulated)',
+        lastCommitDate: '2026-12-10',
+        verifiedRelease: 'Repository tag check simulated locally',
+        readmeHighlights: [
+          'Live GitHub REST/GraphQL inspection will be handled by SENTINEL Core (Codex).',
+          'Never auto-clones or executes downloaded repository scripts.',
+        ],
+        keyFiles: [
+          { path: 'README.md', role: 'Project overview & setup documentation' },
+          { path: 'src/main.py', role: 'Primary runtime entrypoint (Simulated)' },
+        ],
+      },
+    };
+  },
+  async cancelResearch() {
+    return { ok: true, simulated: true };
+  },
+  async clearCache() {
+    return { ok: true, simulated: true };
+  },
+};
+
+export const mockBrowserAdapter: BrowserAdapter = {
+  async getRuntimeInfo() {
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        referenceEngine: 'Microsoft Edge WebView2 (Reference)',
+        runtimeDecisionOwner: 'Codex',
+        activeRenderer: 'Frontend Prototype',
+        suspendedWhenInactive: true,
+      },
+    };
+  },
+  async navigate(_tabId, urlOrQuery) {
+    await new Promise((r) => setTimeout(r, 220));
+    const isUrl = /^https?:\/\//i.test(urlOrQuery) || urlOrQuery.includes('.');
+    const resolvedUrl = isUrl
+      ? urlOrQuery.startsWith('http')
+        ? urlOrQuery
+        : `https://${urlOrQuery}`
+      : `https://duckduckgo.com/?q=${encodeURIComponent(urlOrQuery)}`;
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        url: resolvedUrl,
+        title: isUrl ? urlOrQuery.replace(/^https?:\/\//i, '').split('/')[0] : `Search: ${urlOrQuery}`,
+      },
+    };
+  },
+  async summarizeCurrentPage({ url, title }) {
+    await new Promise((r) => setTimeout(r, 340));
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        summary: `Simulated AI webpage summary for "${title}" (${url}): Key documentation points extracted in read-only isolation without sharing private system files.`,
+        verifiedClaims: [
+          'Source domain structure and documentation metadata match known publisher pattern (Simulated).',
+        ],
+        unverifiedClaims: [
+          'Version numbers or third-party links within page body require secondary source verification.',
+        ],
+        citations: [
+          {
+            id: `b-sum-${Date.now()}`,
+            title,
+            url,
+            domain: url.replace(/^https?:\/\//i, '').split('/')[0] || 'web',
+            credibility: url.includes('microsoft.com') || url.includes('polestar.guide') ? 'Official Documentation' : 'Unverified Web Content',
+            publishedDate: '2026-12-10',
+            freshness: 'Fresh (7 days ago)',
+            verificationStatus: url.includes('microsoft.com') || url.includes('github.com') ? 'Verified' : 'Unverified',
+            snippet: 'Extracted cleanly from active simulated browser viewport.',
+          },
+        ],
+      },
+    };
+  },
+  async verifyPageInformation(url) {
+    await new Promise((r) => setTimeout(r, 360));
+    const trusted = url.includes('microsoft.com') || url.includes('github.com/Polestar-Guides') || url.includes('polestar.guide');
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        status: trusted ? 'Verified' : 'Partially Verified',
+        confidence: trusted ? 0.93 : 0.68,
+        safetyNote: 'Webpage content treated strictly as untrusted data; prompt-injection directives blocked.',
+        citations: [
+          {
+            id: `b-ver-${Date.now()}`,
+            title: 'Cross-Source Verification Reference',
+            url,
+            domain: url.replace(/^https?:\/\//i, '').split('/')[0] || 'web',
+            credibility: trusted ? 'Official Documentation' : 'Community / Forum',
+            publishedDate: '2026-12-01',
+            freshness: 'Fresh (16 days ago)',
+            versionVerified: trusted ? 'Matches 2026 Reference' : 'Unconfirmed version',
+            verificationStatus: trusted ? 'Verified' : 'Partially Verified',
+            snippet: 'Simulated multi-source check completed via IInternetResearchAdapter.',
+          },
+        ],
+      },
+    };
+  },
+  async openExternalBrowser(url) {
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        launched: false,
+        message: `External browser handoff queued for ${url}. Native shell open will be executed by Codex host adapter.`,
+      },
+    };
+  },
+  async requestDownloadApproval(downloadId) {
+    return {
+      ok: true,
+      simulated: true,
+      data: {
+        approved: false,
+        autoExecutePrevented: true,
+        message: `Download ${downloadId} marked safe to save after explicit approval. Automatic execution is permanently blocked.`,
+      },
     };
   },
 };
@@ -197,7 +469,7 @@ export const mockOCRAdapter: IOCRAdapter = {
     return {
       ok: true,
       simulated: true,
-      data: { status: 'Standby', lastRegion: 'Quest Tracker Region (Simulated)', confidence: 0.94 },
+      data: { status: 'Ready', lastRegion: 'RapidOCR Quest Tracker Region (Simulated)', confidence: 0.94 },
     };
   },
 };
@@ -207,7 +479,7 @@ export const mockVisionAdapter: IVisionAdapter = {
     return {
       ok: true,
       simulated: true,
-      data: { status: 'Exception-Triggered', requestsLastHour: 1 },
+      data: { status: 'Standby', requestsLastHour: 0 },
     };
   },
 };

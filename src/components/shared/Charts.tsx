@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface SparklineProps {
   values: number[];
@@ -12,9 +12,10 @@ export const SparklineChart: React.FC<SparklineProps> = ({
   values,
   max = 100,
   color = 'var(--sentinel-accent)',
-  height = 48,
+  height = 42,
   label,
 }) => {
+  const gradId = useId().replace(/:/g, '');
   const width = 220;
   if (values.length < 2) return null;
 
@@ -31,13 +32,27 @@ export const SparklineChart: React.FC<SparklineProps> = ({
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="w-full overflow-visible"
+      preserveAspectRatio="none"
+      className="w-full overflow-visible block"
       style={{ height }}
       role="img"
       aria-label={label ?? 'Telemetry sparkline'}
     >
-      <path d={areaPath} fill={color} fillOpacity="0.1" />
-      <path d={linePath} fill="none" stroke={color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity="0.22" />
+          <stop offset="100%" stopColor={color} stopOpacity="0.0" />
+        </linearGradient>
+      </defs>
+      <path d={areaPath} fill={`url(#${gradId})`} />
+      <path
+        d={linePath}
+        fill="none"
+        stroke={color}
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 };
@@ -53,19 +68,22 @@ export const UsageBar: React.FC<UsageBarProps> = ({
   value,
   max = 100,
   color = 'var(--sentinel-accent)',
-  height = 6,
+  height = 4,
 }) => {
   const pct = Math.max(0, Math.min(100, (value / max) * 100));
   return (
     <div
-      className="w-full rounded-sm overflow-hidden bg-[var(--sentinel-elevated)]"
+      className="w-full rounded-full overflow-hidden bg-[var(--sentinel-raised)]"
       style={{ height }}
       role="progressbar"
       aria-valuenow={Math.round(pct)}
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div className="h-full rounded-sm transition-[width] duration-200" style={{ width: `${pct}%`, backgroundColor: color }} />
+      <div
+        className="h-full rounded-full transition-[width] duration-200"
+        style={{ width: `${pct}%`, backgroundColor: color }}
+      />
     </div>
   );
 };
