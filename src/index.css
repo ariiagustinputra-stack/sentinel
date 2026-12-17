@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sentinel-navy: #e2e8f0;
+  --sentinel-bg: #f4f6f9;
+  --sentinel-secondary: #ffffff;
+  --sentinel-elevated: #eaeff5;
+  --sentinel-border: rgba(15, 23, 42, 0.1);
+  --sentinel-border-strong: rgba(15, 23, 42, 0.18);
+  --sentinel-text: #0f172a;
+  --sentinel-text-muted: #475569;
+  --sentinel-text-subtle: #64748b;
+  --sentinel-accent: #b8860b;
+  --sentinel-accent-soft: rgba(184, 134, 11, 0.12);
+  --sentinel-success: #16a34a;
+  --sentinel-warning: #d97706;
+  --sentinel-error: #dc2626;
+  --sentinel-info: #0284c7;
+  --sentinel-font-display: 'Outfit', system-ui, sans-serif;
+  --sentinel-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --sentinel-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+  --sentinel-navy: #0b1120;
+  --sentinel-bg: #0f172a;
+  --sentinel-secondary: #151e2e;
+  --sentinel-elevated: #1c2638;
+  --sentinel-border: rgba(241, 245, 249, 0.08);
+  --sentinel-border-strong: rgba(241, 245, 249, 0.16);
+  --sentinel-text: #f1f5f9;
+  --sentinel-text-muted: #94a3b8;
+  --sentinel-text-subtle: #64748b;
+  --sentinel-accent: #d4af37;
+  --sentinel-accent-soft: rgba(212, 175, 55, 0.14);
+  --sentinel-success: #22c55e;
+  --sentinel-warning: #f59e0b;
+  --sentinel-error: #ef4444;
+  --sentinel-info: #38bdf8;
+}
+
+[data-accent="azure"] {
+  --sentinel-accent: #38bdf8;
+  --sentinel-accent-soft: rgba(56, 189, 248, 0.14);
+}
+[data-accent="emerald"] {
+  --sentinel-accent: #22c55e;
+  --sentinel-accent-soft: rgba(34, 197, 94, 0.14);
+}
+[data-accent="amber"] {
+  --sentinel-accent: #f59e0b;
+  --sentinel-accent-soft: rgba(245, 158, 11, 0.14);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--sentinel-navy);
+  color: var(--sentinel-text);
+  font-family: var(--sentinel-font-body);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-display {
+  font-family: var(--sentinel-font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--sentinel-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle native desktop scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Reduced motion compliance */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

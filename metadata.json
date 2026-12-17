@@ -1,0 +1,6 @@
+{
+  "name": "SENTINEL",
+  "description": "Universal Personal AI Desktop Companion for Windows — System Management, Polestar-inspired Gaming Guidance, Entertainment, Productivity, Live Screen Intelligence, and Smart Memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
